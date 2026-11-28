@@ -1137,8 +1137,8 @@ build, once to sign.
 
 Signing needs `SIGNING_KEY`, `KEY_STORE_PASSWORD` and `KEY_PASSWORD` in the
 **Android Build Release** environment, and the alias in the workflow's `ALIAS`. `MAPS_API_KEY`
-lives there too, for the build. Those are separate from the exporter's token, and a release is a
-bad time to discover one has expired.
+lives there too, for the build. Neither release workflow stores a GitHub token: both attach their
+files with the run's own.
 
 ## Opening a pull request
 
