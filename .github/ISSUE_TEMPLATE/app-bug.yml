@@ -2,6 +2,7 @@ name: Android app problem
 description: The app crashes, shows no locations, will not import a zip, or otherwise misbehaves.
 title: "App: "
 labels: ["bug", "@app"]
+type: Bug
 body:
   - type: markdown
     attributes:

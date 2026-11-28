@@ -2,6 +2,7 @@ name: Export tool problem
 description: The desktop exporter — the window or the command line — failed, or produced a zip that will not import.
 title: "Exporter: "
 labels: ["bug", "@exporter-tool"]
+type: Bug
 body:
   - type: markdown
     attributes:
