@@ -119,5 +119,3 @@ What is known so far is collected in [docs/owner-connected-tags.md](./docs/owner
 
 
 ### License: MIT
-
-Do with it whatever you like, I don't really care :P
