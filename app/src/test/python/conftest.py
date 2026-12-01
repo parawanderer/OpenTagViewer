@@ -37,10 +37,12 @@ class FakeSigningIn:
     def __init__(self, raising: BaseException) -> None:
         from findmy.reports.state import LoginState
 
+        self.logins: list[tuple[str, str]] = []
         self._raising = raising
         self.login_state = LoginState.LOGGED_OUT
 
     def login(self, email: str, password: str):
+        self.logins.append((email, password))
         raise self._raising
 
 
@@ -54,13 +56,13 @@ def signingIn(monkeypatch):
     """
     import main
 
-    def attempt(raising: BaseException):
+    def attempt(raising: BaseException, email: str = "someone@example.com"):
         account = FakeSigningIn(raising)
         monkeypatch.setattr(main, "AppleAccount", lambda *a, **k: account)
         monkeypatch.setattr(main, "_anisetteProvider", lambda *a, **k: object())
         monkeypatch.setattr(main.app_identity, "identityForNewSession", lambda _: {})
         monkeypatch.setattr(main.app_identity, "deviceIdsForNewSession", lambda _: {})
 
-        return account, main.loginSync("someone@example.com", "hunter2", "https://ani.example")
+        return account, main.loginSync(email, "hunter2", "https://ani.example")
 
     return attempt

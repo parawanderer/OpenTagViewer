@@ -32,6 +32,7 @@ from findmy.reports.twofactor import (
 
 import account_loop
 import identity as app_identity
+from exporter.icloud import normalise_apple_id
 
 
 class TwoFactorMethods(Enum):
@@ -344,7 +345,9 @@ def loginSync(email: str, password: str, anisetteServerUrl: str,
         # Before the first call, while the loop is still idle - see account_loop.attach.
         account_loop.attach(acc)
 
-        state = acc.login(email, password)
+        # Apple refuses `User@example.com` where `user@example.com` is accepted, because FindMy.py
+        # signs the name as given (#323). The desktop exporter normalises it in the same way.
+        state = acc.login(normalise_apple_id(email), password)
 
         # Which Anisette established this session decides whether continuing it against the
         # other kind will still be recognised by Apple - the machine identity differs between
