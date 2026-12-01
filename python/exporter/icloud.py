@@ -543,6 +543,18 @@ async def log_in(
         raise ExportSourceError(f"Signing in ended at {state} rather than signed in.")
 
 
+def normalise_apple_id(apple_id: str) -> str:
+    """
+    The Apple ID as Apple's sign-in expects it: lowercase, without surrounding whitespace.
+
+    FindMy.py puts the name it is given into the SRP proof as typed, so `User@example.com` is
+    refused with -22406 where `user@example.com` is accepted (OpenTagViewer#323). Each refusal
+    counts towards Apple's lockout, so this is done once here, where both front ends and every
+    retried pair pass through, rather than at each place an Apple ID is read.
+    """
+    return apple_id.strip().lower()
+
+
 async def _log_in_with_retries(account, email, password, retry_credentials):
     """
     Offer the Apple ID and password, letting a rejected pair be corrected in place.
@@ -554,7 +566,7 @@ async def _log_in_with_retries(account, email, password, retry_credentials):
     """
     for attempt in range(1, MAX_LOGIN_ATTEMPTS + 1):
         try:
-            return await account.login(email, password)
+            return await account.login(normalise_apple_id(email), password)
         except InvalidCredentialsError as e:
             logger.info("Apple rejected the credentials on attempt %d", attempt)
 
