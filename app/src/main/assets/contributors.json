@@ -1,10 +1,10 @@
 {
   "contributors": [
     {
-      "login": "parawanderer",
-      "profileUrl": "https://github.com/parawanderer",
-      "avatar": "parawanderer.png",
-      "commits": 779
+      "login": "wanderdev0",
+      "profileUrl": "https://github.com/wanderdev0",
+      "avatar": "wanderdev0.png",
+      "commits": 780
     },
     {
       "login": "ubrt",
@@ -71,6 +71,12 @@
       "profileUrl": "https://github.com/Fayupable",
       "avatar": "fayupable.png",
       "commits": 2
+    },
+    {
+      "login": "fricando",
+      "profileUrl": "https://github.com/fricando",
+      "avatar": "fricando.png",
+      "commits": 1
     },
     {
       "login": "horihori2013",
