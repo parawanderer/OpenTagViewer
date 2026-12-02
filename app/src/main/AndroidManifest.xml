@@ -15,6 +15,10 @@
         scan is only ever matched against a MAC address computed from the accessory's own keys
         (see dev.wander.android.opentagviewer.ble), never used to derive or report a position.
     -->
+    <uses-permission android:name="android.permission.BLUETOOTH"
+        android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN"
+        android:maxSdkVersion="30" />
     <uses-permission android:name="android.permission.BLUETOOTH_SCAN"
         android:usesPermissionFlags="neverForLocation"
         tools:targetApi="31" />
