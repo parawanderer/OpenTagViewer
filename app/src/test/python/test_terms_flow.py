@@ -418,3 +418,17 @@ class TestADelegateFailureThatIsNotAboutTerms:
         detail = main.describeLoginFailure(self.REFUSED)
 
         assert "A server problem is blocking Apple ID sign in." in detail
+
+
+class TestTheAppleIdIsSentTheWayAppleExpectsIt:
+    """`User@example.com` is refused with -22406 where `user@example.com` is accepted (#323)."""
+
+    def test_capitals_and_surrounding_spaces_are_not_sent(self, signingIn):
+        account, _ = signingIn(RuntimeError("stop here"), email="  User@Example.COM ")
+
+        assert account.logins == [("user@example.com", "hunter2")]
+
+    def test_the_password_keeps_its_case(self, signingIn):
+        account, _ = signingIn(RuntimeError("stop here"), email="User@example.com")
+
+        assert account.logins[0][1] == "hunter2"

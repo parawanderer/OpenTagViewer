@@ -474,6 +474,33 @@ class TestAWrongPasswordCanBeCorrected:
 
         assert account.tried[-1] == ("right@example.com", "pw")
 
+    def test_the_apple_id_is_sent_lowercase(self):
+        # OpenTagViewer#323: Apple's sign-in proof uses the lowercase name, and a refusal for the
+        # wrong case counts towards the account's lockout.
+        account = FakeAccount(accepts=("user@example.com", "pw"), state=LoginState.LOGGED_IN)
+
+        state = asyncio.run(icloud._log_in_with_retries(account, " User@Example.COM ", "pw", None))
+
+        assert state == LoginState.LOGGED_IN
+        assert account.tried == [("user@example.com", "pw")]
+
+    def test_a_corrected_apple_id_is_sent_lowercase_too(self):
+        account = FakeAccount(accepts=("right@example.com", "pw"), state=LoginState.LOGGED_IN)
+
+        async def retry(_error, _attempt):
+            return ("Right@Example.com", "pw")
+
+        asyncio.run(icloud._log_in_with_retries(account, "Wrong@Example.com", "pw", retry))
+
+        assert account.tried == [("wrong@example.com", "pw"), ("right@example.com", "pw")]
+
+    def test_the_password_keeps_its_case(self):
+        account = FakeAccount(accepts=("user@example.com", "HuNter2"), state=LoginState.LOGGED_IN)
+
+        asyncio.run(icloud._log_in_with_retries(account, "USER@example.com", "HuNter2", None))
+
+        assert account.tried == [("user@example.com", "HuNter2")]
+
     def test_declining_stops_and_raises(self):
         account = FakeAccount()
 

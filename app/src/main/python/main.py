@@ -344,7 +344,10 @@ def loginSync(email: str, password: str, anisetteServerUrl: str,
         # Before the first call, while the loop is still idle - see account_loop.attach.
         account_loop.attach(acc)
 
-        state = acc.login(email, password)
+        # Apple refuses `User@example.com` where `user@example.com` is accepted, because FindMy.py
+        # signs the name as given (#323). The desktop exporter normalises it in the same way.
+        # Done inline so that this module does not import the exporter stack at load time.
+        state = acc.login(email.strip().lower(), password)
 
         # Which Anisette established this session decides whether continuing it against the
         # other kind will still be recognised by Apple - the machine identity differs between
