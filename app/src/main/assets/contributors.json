@@ -4,7 +4,7 @@
       "login": "wanderdev0",
       "profileUrl": "https://github.com/wanderdev0",
       "avatar": "wanderdev0.png",
-      "commits": 780
+      "commits": 781
     },
     {
       "login": "ubrt",
@@ -53,6 +53,12 @@
       "profileUrl": "https://github.com/rubo77",
       "avatar": "rubo77.png",
       "commits": 4
+    },
+    {
+      "login": "Beehtrix",
+      "profileUrl": "https://github.com/Beehtrix",
+      "avatar": "beehtrix.png",
+      "commits": 3
     },
     {
       "login": "NaoCoding",
